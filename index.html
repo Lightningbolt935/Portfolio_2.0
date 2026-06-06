@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alex Chen — PortfolioOS</title>
+  <meta name="description" content="An interactive OS-themed portfolio by Alex Chen — Software Developer." />
+  <meta property="og:title" content="Alex Chen — PortfolioOS" />
+  <meta property="og:description" content="Explore my work through an interactive desktop experience." />
+  <meta name="theme-color" content="#0c0c14" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Animated Wallpaper Canvas -->
+  <canvas id="wallpaper-canvas"></canvas>
+
+  <!-- ===================== BOOT SCREEN ===================== -->
+  <div class="boot-screen" id="boot-screen">
+    <div class="boot-content">
+      <pre class="boot-text" id="boot-text"></pre>
+      <div class="boot-loader" id="boot-loader">
+        <div class="boot-loader-fill" id="boot-loader-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== DESKTOP ===================== -->
+  <div class="desktop" id="desktop" style="opacity:0;">
+
+    <!-- Menu Bar -->
+    <header class="menu-bar" id="menu-bar">
+      <div class="menu-bar-left">
+        <button class="menu-logo" id="menu-logo">◆</button>
+        <span class="menu-app-name" id="menu-app-name">Finder</span>
+      </div>
+      <div class="menu-bar-center" id="menu-bar-center"></div>
+      <div class="menu-bar-right">
+        <span class="menu-status" id="menu-wifi" title="Connected">Wi-Fi</span>
+        <span class="menu-status" id="menu-battery" title="100%">100%</span>
+        <span class="menu-clock" id="menu-clock">12:00 PM</span>
+      </div>
+    </header>
+
+    <!-- Desktop Icons -->
+    <div class="desktop-icons" id="desktop-icons">
+      <div class="desktop-icon" data-app="about" id="icon-about">
+        <div class="desktop-icon-img">👤</div>
+        <span class="desktop-icon-label">About Me</span>
+      </div>
+      <div class="desktop-icon" data-app="projects" id="icon-projects">
+        <div class="desktop-icon-img">📁</div>
+        <span class="desktop-icon-label">Projects</span>
+      </div>
+      <div class="desktop-icon" data-app="terminal" id="icon-terminal-desk">
+        <div class="desktop-icon-img">▸_</div>
+        <span class="desktop-icon-label">Terminal</span>
+      </div>
+    </div>
+
+    <!-- ===================== WINDOWS ===================== -->
+    <div class="windows-container" id="windows-container">
+
+      <!-- About Window -->
+      <div class="window" id="window-about" data-app="about" style="display:none;">
+        <div class="window-titlebar" data-drag="true">
+          <div class="traffic-lights">
+            <button class="tl tl-close" data-action="close" aria-label="Close"></button>
+            <button class="tl tl-min" data-action="minimize" aria-label="Minimize"></button>
+            <button class="tl tl-max" data-action="maximize" aria-label="Maximize"></button>
+          </div>
+          <span class="window-title">About Me</span>
+          <div class="titlebar-spacer"></div>
+        </div>
+        <div class="window-body">
+          <div class="app-about">
+            <div class="about-hero-section">
+              <div class="about-avatar-ring"><div class="about-avatar">AC</div></div>
+              <h1 class="about-name">Alex Chen</h1>
+              <p class="about-role">Software Developer</p>
+              <div class="about-status"><span class="status-dot"></span>Available for opportunities</div>
+            </div>
+            <div class="about-divider"></div>
+            <div class="about-bio-section">
+              <p>I'm a computer science student with a deep fascination for the intersection of design and technology. I specialize in building robust, scalable applications with modern web technologies while obsessing over every pixel and interaction.</p>
+              <p>When I'm not coding, you'll find me exploring open-source projects, contributing to developer communities, and experimenting with new frameworks. I believe great software is equal parts engineering and artistry.</p>
+            </div>
+            <div class="about-stats-row">
+              <div class="about-stat"><span class="about-stat-num">15+</span><span class="about-stat-label">Projects</span></div>
+              <div class="about-stat"><span class="about-stat-num">3+</span><span class="about-stat-label">Years</span></div>
+              <div class="about-stat"><span class="about-stat-num">8</span><span class="about-stat-label">Technologies</span></div>
+              <div class="about-stat"><span class="about-stat-num">500+</span><span class="about-stat-label">Commits</span></div>
+            </div>
+            <div class="about-social-row">
+              <a href="#" class="about-social-btn" id="social-gh">GitHub</a>
+              <a href="#" class="about-social-btn" id="social-li">LinkedIn</a>
+              <a href="#" class="about-social-btn" id="social-tw">Twitter</a>
+              <a href="mailto:alex@example.com" class="about-social-btn about-social-primary" id="social-em">Email Me</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Terminal Window -->
+      <div class="window window--terminal" id="window-terminal" data-app="terminal" style="display:none;">
+        <div class="window-titlebar window-titlebar--dark" data-drag="true">
+          <div class="traffic-lights">
+            <button class="tl tl-close" data-action="close" aria-label="Close"></button>
+            <button class="tl tl-min" data-action="minimize" aria-label="Minimize"></button>
+            <button class="tl tl-max" data-action="maximize" aria-label="Maximize"></button>
+          </div>
+          <span class="window-title">Terminal — visitor@portfolioos</span>
+          <div class="titlebar-spacer"></div>
+        </div>
+        <div class="window-body window-body--terminal">
+          <div class="terminal-output" id="terminal-output"></div>
+          <div class="terminal-input-line">
+            <span class="terminal-prompt">visitor@portfolio <span class="terminal-tilde">~</span> $</span>
+            <input type="text" class="terminal-input" id="terminal-input" spellcheck="false" autocomplete="off" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Projects Window (Finder) -->
+      <div class="window window--wide" id="window-projects" data-app="projects" style="display:none;">
+        <div class="window-titlebar" data-drag="true">
+          <div class="traffic-lights">
+            <button class="tl tl-close" data-action="close" aria-label="Close"></button>
+            <button class="tl tl-min" data-action="minimize" aria-label="Minimize"></button>
+            <button class="tl tl-max" data-action="maximize" aria-label="Maximize"></button>
+          </div>
+          <span class="window-title">Projects</span>
+          <div class="titlebar-spacer"></div>
+        </div>
+        <div class="window-body window-body--finder">
+          <div class="finder-sidebar">
+            <div class="finder-section-title">Favorites</div>
+            <button class="finder-sidebar-item active" data-filter="all">All Projects</button>
+            <button class="finder-sidebar-item" data-filter="web">Web Apps</button>
+            <button class="finder-sidebar-item" data-filter="mobile">Mobile</button>
+            <button class="finder-sidebar-item" data-filter="ai">AI / ML</button>
+          </div>
+          <div class="finder-main">
+            <div class="finder-toolbar">
+              <span class="finder-path">~/Projects</span>
+              <span class="finder-count" id="finder-count">4 items</span>
+            </div>
+            <div class="finder-grid" id="finder-grid">
+              <div class="finder-item" data-cat="web" id="project-cloudsync">
+                <div class="finder-item-icon" style="background:linear-gradient(135deg,#1a1a2e,#16213e);">🚀</div>
+                <div class="finder-item-name">CloudSync</div>
+                <div class="finder-item-meta">React · Node.js · MongoDB</div>
+                <div class="finder-item-desc">Real-time collaborative workspace with live document editing, task management, and integrated video calls.</div>
+              </div>
+              <div class="finder-item" data-cat="ai" id="project-neuralvision">
+                <div class="finder-item-icon" style="background:linear-gradient(135deg,#0f3460,#533483);">🤖</div>
+                <div class="finder-item-name">NeuralVision</div>
+                <div class="finder-item-meta">Python · TensorFlow · FastAPI</div>
+                <div class="finder-item-desc">AI-powered image recognition system achieving 98.5% accuracy on custom datasets.</div>
+              </div>
+              <div class="finder-item" data-cat="web" id="project-datapulse">
+                <div class="finder-item-icon" style="background:linear-gradient(135deg,#1b1b2f,#162447);">📊</div>
+                <div class="finder-item-name">DataPulse</div>
+                <div class="finder-item-meta">Next.js · D3.js · PostgreSQL</div>
+                <div class="finder-item-desc">Analytics dashboard with real-time data visualization and predictive insights.</div>
+              </div>
+              <div class="finder-item" data-cat="mobile" id="project-soundscape">
+                <div class="finder-item-icon" style="background:linear-gradient(135deg,#1a1a2e,#0f3460);">🎵</div>
+                <div class="finder-item-name">SoundScape</div>
+                <div class="finder-item-meta">React Native · Firebase · Spotify API</div>
+                <div class="finder-item-desc">Social music discovery app with personalized playlists based on mood and activity.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skills Window (Activity Monitor) -->
+      <div class="window" id="window-skills" data-app="skills" style="display:none;">
+        <div class="window-titlebar" data-drag="true">
+          <div class="traffic-lights">
+            <button class="tl tl-close" data-action="close" aria-label="Close"></button>
+            <button class="tl tl-min" data-action="minimize" aria-label="Minimize"></button>
+            <button class="tl tl-max" data-action="maximize" aria-label="Maximize"></button>
+          </div>
+          <span class="window-title">Skills Monitor</span>
+          <div class="titlebar-spacer"></div>
+        </div>
+        <div class="window-body">
+          <div class="app-monitor">
+            <div class="monitor-tabs">
+              <button class="monitor-tab active" data-tab="languages">Languages</button>
+              <button class="monitor-tab" data-tab="frameworks">Frameworks</button>
+              <button class="monitor-tab" data-tab="tools">Tools</button>
+            </div>
+            <div class="monitor-content" id="monitor-content">
+              <div class="monitor-panel active" data-panel="languages">
+                <div class="monitor-row"><span class="monitor-name">JavaScript</span><div class="monitor-bar"><div class="monitor-fill" data-level="90"></div></div><span class="monitor-pct">90%</span></div>
+                <div class="monitor-row"><span class="monitor-name">TypeScript</span><div class="monitor-bar"><div class="monitor-fill" data-level="85"></div></div><span class="monitor-pct">85%</span></div>
+                <div class="monitor-row"><span class="monitor-name">Python</span><div class="monitor-bar"><div class="monitor-fill" data-level="80"></div></div><span class="monitor-pct">80%</span></div>
+                <div class="monitor-row"><span class="monitor-name">Java</span><div class="monitor-bar"><div class="monitor-fill" data-level="75"></div></div><span class="monitor-pct">75%</span></div>
+                <div class="monitor-row"><span class="monitor-name">C++</span><div class="monitor-bar"><div class="monitor-fill" data-level="65"></div></div><span class="monitor-pct">65%</span></div>
+              </div>
+              <div class="monitor-panel" data-panel="frameworks">
+                <div class="monitor-row"><span class="monitor-name">React</span><div class="monitor-bar"><div class="monitor-fill" data-level="90"></div></div><span class="monitor-pct">90%</span></div>
+                <div class="monitor-row"><span class="monitor-name">Next.js</span><div class="monitor-bar"><div class="monitor-fill" data-level="85"></div></div><span class="monitor-pct">85%</span></div>
+                <div class="monitor-row"><span class="monitor-name">Node.js</span><div class="monitor-bar"><div class="monitor-fill" data-level="80"></div></div><span class="monitor-pct">80%</span></div>
+                <div class="monitor-row"><span class="monitor-name">Tailwind</span><div class="monitor-bar"><div class="monitor-fill" data-level="88"></div></div><span class="monitor-pct">88%</span></div>
+                <div class="monitor-row"><span class="monitor-name">Express</span><div class="monitor-bar"><div class="monitor-fill" data-level="75"></div></div><span class="monitor-pct">75%</span></div>
+              </div>
+              <div class="monitor-panel" data-panel="tools">
+                <div class="monitor-row"><span class="monitor-name">Git</span><div class="monitor-bar"><div class="monitor-fill" data-level="90"></div></div><span class="monitor-pct">90%</span></div>
+                <div class="monitor-row"><span class="monitor-name">Docker</span><div class="monitor-bar"><div class="monitor-fill" data-level="70"></div></div><span class="monitor-pct">70%</span></div>
+                <div class="monitor-row"><span class="monitor-name">AWS</span><div class="monitor-bar"><div class="monitor-fill" data-level="65"></div></div><span class="monitor-pct">65%</span></div>
+                <div class="monitor-row"><span class="monitor-name">Figma</span><div class="monitor-bar"><div class="monitor-fill" data-level="80"></div></div><span class="monitor-pct">80%</span></div>
+                <div class="monitor-row"><span class="monitor-name">Firebase</span><div class="monitor-bar"><div class="monitor-fill" data-level="78"></div></div><span class="monitor-pct">78%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Experience Window (Notes) -->
+      <div class="window window--wide" id="window-experience" data-app="experience" style="display:none;">
+        <div class="window-titlebar" data-drag="true">
+          <div class="traffic-lights">
+            <button class="tl tl-close" data-action="close" aria-label="Close"></button>
+            <button class="tl tl-min" data-action="minimize" aria-label="Minimize"></button>
+            <button class="tl tl-max" data-action="maximize" aria-label="Maximize"></button>
+          </div>
+          <span class="window-title">Experience</span>
+          <div class="titlebar-spacer"></div>
+        </div>
+        <div class="window-body window-body--notes">
+          <div class="notes-sidebar">
+            <button class="notes-item active" data-note="0" id="note-0">
+              <div class="notes-item-title">TechNova Labs</div>
+              <div class="notes-item-preview">Software Engineering Intern</div>
+              <div class="notes-item-date">2025 — Present</div>
+            </button>
+            <button class="notes-item" data-note="1" id="note-1">
+              <div class="notes-item-title">PixelCraft Studio</div>
+              <div class="notes-item-preview">Frontend Developer</div>
+              <div class="notes-item-date">2024 — 2025</div>
+            </button>
+            <button class="notes-item" data-note="2" id="note-2">
+              <div class="notes-item-title">Open Source</div>
+              <div class="notes-item-preview">Contributor</div>
+              <div class="notes-item-date">2023 — 2024</div>
+            </button>
+          </div>
+          <div class="notes-main" id="notes-main">
+            <div class="notes-content active" data-note-content="0">
+              <div class="notes-date-badge">2025 — Present</div>
+              <h2 class="notes-heading">Software Engineering Intern</h2>
+              <h3 class="notes-subheading">TechNova Labs</h3>
+              <ul class="notes-list">
+                <li>Built microservices handling 10K+ daily requests using Node.js and Docker</li>
+                <li>Reduced API response times by 40% through query optimization</li>
+                <li>Collaborated with a team of 8 engineers in agile sprints</li>
+              </ul>
+            </div>
+            <div class="notes-content" data-note-content="1">
+              <div class="notes-date-badge">2024 — 2025</div>
+              <h2 class="notes-heading">Frontend Developer</h2>
+              <h3 class="notes-subheading">PixelCraft Studio</h3>
+              <ul class="notes-list">
+                <li>Developed responsive web apps for 5+ clients using React &amp; Next.js</li>
+                <li>Implemented design systems that improved development velocity by 60%</li>
+                <li>Led the migration from JavaScript to TypeScript across 3 projects</li>
+              </ul>
+            </div>
+            <div class="notes-content" data-note-content="2">
+              <div class="notes-date-badge">2023 — 2024</div>
+              <h2 class="notes-heading">Open Source Contributor</h2>
+              <h3 class="notes-subheading">Various Projects</h3>
+              <ul class="notes-list">
+                <li>Contributed to React ecosystem libraries with 50+ merged PRs</li>
+                <li>Maintained a popular utility library with 2K+ GitHub stars</li>
+                <li>Mentored junior developers in open-source contribution workflows</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Window (Mail) -->
+      <div class="window" id="window-contact" data-app="contact" style="display:none;">
+        <div class="window-titlebar" data-drag="true">
+          <div class="traffic-lights">
+            <button class="tl tl-close" data-action="close" aria-label="Close"></button>
+            <button class="tl tl-min" data-action="minimize" aria-label="Minimize"></button>
+            <button class="tl tl-max" data-action="maximize" aria-label="Maximize"></button>
+          </div>
+          <span class="window-title">New Message</span>
+          <div class="titlebar-spacer"></div>
+        </div>
+        <div class="window-body">
+          <div class="app-mail">
+            <div class="mail-header">
+              <div class="mail-field"><label>To:</label><span class="mail-to">alex@example.com</span></div>
+              <div class="mail-field"><label>From:</label><input type="email" class="mail-input" id="mail-from" placeholder="your@email.com" /></div>
+              <div class="mail-field"><label>Subject:</label><input type="text" class="mail-input" id="mail-subject" placeholder="Let's collaborate!" /></div>
+            </div>
+            <div class="mail-body">
+              <textarea class="mail-textarea" id="mail-body-input" placeholder="Write your message here..."></textarea>
+            </div>
+            <div class="mail-footer">
+              <button class="mail-send-btn" id="mail-send"><span class="mail-send-icon">↑</span> Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /windows-container -->
+
+    <!-- Dock -->
+    <div class="dock-wrapper" id="dock-wrapper">
+      <div class="dock" id="dock">
+        <div class="dock-item" data-app="about" data-tooltip="About Me" id="dock-about">
+          <div class="dock-icon">👤</div>
+          <div class="dock-dot"></div>
+        </div>
+        <div class="dock-item" data-app="projects" data-tooltip="Projects" id="dock-projects">
+          <div class="dock-icon">📁</div>
+          <div class="dock-dot"></div>
+        </div>
+        <div class="dock-item" data-app="skills" data-tooltip="Skills" id="dock-skills">
+          <div class="dock-icon">⚡</div>
+          <div class="dock-dot"></div>
+        </div>
+        <div class="dock-item" data-app="experience" data-tooltip="Experience" id="dock-experience">
+          <div class="dock-icon">📋</div>
+          <div class="dock-dot"></div>
+        </div>
+        <div class="dock-item" data-app="contact" data-tooltip="Mail" id="dock-contact">
+          <div class="dock-icon">✉️</div>
+          <div class="dock-dot"></div>
+        </div>
+        <div class="dock-separator"></div>
+        <div class="dock-item" data-app="terminal" data-tooltip="Terminal" id="dock-terminal">
+          <div class="dock-icon dock-icon--terminal">▸_</div>
+          <div class="dock-dot"></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /desktop -->
+
+  <!-- Context Menu -->
+  <div class="context-menu" id="context-menu" style="display:none;">
+    <button class="ctx-item" id="ctx-about">About This Portfolio</button>
+    <div class="ctx-separator"></div>
+    <button class="ctx-item" id="ctx-wallpaper">Change Wallpaper</button>
+    <button class="ctx-item" id="ctx-open-terminal">Open Terminal</button>
+    <div class="ctx-separator"></div>
+    <button class="ctx-item" id="ctx-github">Visit GitHub ↗</button>
+  </div>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
